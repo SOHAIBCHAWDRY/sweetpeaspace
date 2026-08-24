@@ -1,0 +1,11 @@
+
+(function(){
+ const form=document.getElementById('seoQuoteForm'),answer=document.getElementById('seoSecurityAnswer'),refresh=document.getElementById('seoSecurityRefresh'),error=document.getElementById('seoSecurityError'),toast=document.getElementById('toast');
+ if(!form||!answer||!refresh||!error)return;
+ let a=6,b=5; const webhook='https://sohaib124545.app.n8n.cloud/webhook/inbound';
+ function show(msg){if(!toast)return;toast.textContent=msg;toast.classList.add('show');clearTimeout(window.__seoToast);window.__seoToast=setTimeout(()=>toast.classList.remove('show'),4200)}
+ function setQ(randomise=true){if(randomise){a=Math.floor(Math.random()*7)+3;b=Math.floor(Math.random()*6)+2}answer.value='';answer.placeholder=`What is ${a} + ${b}?`;error.classList.remove('visible')}
+ refresh.addEventListener('click',()=>setQ(true));setQ(false);
+ const qs=new URLSearchParams(location.search), requested=qs.get('service'); if(requested){const select=form.querySelector('[name="service"]');if(select){[...select.options].forEach(o=>{if(o.text.toLowerCase().includes(requested.toLowerCase())||o.value.toLowerCase().includes(requested.toLowerCase()))select.value=o.value})}}
+ form.addEventListener('submit',async e=>{e.preventDefault();if(Number(answer.value.trim())!==a+b){error.classList.add('visible');answer.focus();return}error.classList.remove('visible');const btn=form.querySelector('button[type="submit"]'),old=btn.textContent;btn.disabled=true;btn.textContent='Sending...';const data=new FormData(form);const payload={name:String(data.get('name')||'').trim(),email:String(data.get('email')||'').trim(),phone:String(data.get('phone')||'').trim(),service:String(data.get('service')||'').trim(),message:String(data.get('message')||'').trim(),source:'seo-contact-page',page_url:location.href,submitted_at:new Date().toISOString(),submission_id:(crypto&&crypto.randomUUID)?crypto.randomUUID():'lead-'+Date.now()};try{const r=await fetch(webhook,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw new Error('HTTP '+r.status);show('Thanks — your request has been sent. We’ll be in touch shortly.');form.reset();setQ(true)}catch(err){console.error(err);show('We couldn’t send your request. Please try again or call us.')}finally{btn.disabled=false;btn.textContent=old}})
+})();

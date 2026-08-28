@@ -5603,3 +5603,21 @@ input,select,textarea,button{max-width:100%;}
   .review-open-btn{white-space:normal;text-align:center;}
 }
 
+
+/* NexVoice AI footer credit — styling only */
+.footer-bottom-copy > a[href="https://nexvoiceai.site/"]{
+  color:var(--sweetpea-purple-bright) !important;
+  font-weight:700 !important;
+  text-decoration:none !important;
+  transition:color .2s ease,opacity .2s ease;
+}
+.footer-bottom-copy > a[href="https://nexvoiceai.site/"]:hover{
+  color:#d8c6f7 !important;
+  text-decoration:underline !important;
+  text-underline-offset:3px !important;
+}
+.footer-bottom-copy > a[href="https://nexvoiceai.site/"]:focus-visible{
+  outline:2px solid var(--sweetpea-purple-bright) !important;
+  outline-offset:3px !important;
+  border-radius:3px;
+}
